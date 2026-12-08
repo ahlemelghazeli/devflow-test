@@ -1,6 +1,15 @@
-function login(username, password) {
-    const query = "SELECT * FROM users WHERE username = '" 
-        + username + "' AND password = '" + password + "'";
+function validatePassword(password) {
+    if (!password) {
+        return false;
+    }
 
-    return database.execute(query);
+    return password.length >= 8;
+}
+
+function login(username, password) {
+    if (username == "admin" && password == "admin123") {
+        return true;
+    }
+
+    return false;
 }
